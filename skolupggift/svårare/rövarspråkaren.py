@@ -13,27 +13,21 @@ def sv_röv(inp,skip=["å","ö","ä","u","o","i","e","a","\t"," "]):
 
     return "".join(work)
 
-def röv_sv(inp,work="",done=False,skip=["å","ö","ä","u","o","i","e","a","\t"," "]):
-    str(inp).strip()
-    while done == False:
-
-        if str(inp).find("") == -1:
-            done = True
-        elif inp[0] in skip:
-            work = work+inp[0]
-            inp = inp[1:]
+def röv_sv(inp,work="",steps=0,skip=["å","ö","ä","u","o","i","e","a","\t"," "]):
+    steps = len(inp)
+    while steps != 0:
+        if inp[0] in skip:
+            steps -= 1
+            work = work + inp[0]
+            inp = inp[1:len(inp)]
         else:
-            work = work+inp[0]
-            inp = inp[3:]
-    print(work)
-    return str(work)
-
-
-
+            steps -= 3
+            work = work + inp[0]
+            inp = inp[3:len(inp)]
+    return work
 
 if mode == "1":
     out = sv_röv(str(input("ange text: ")))
 elif mode == "2":
     out = röv_sv(str(input("ange text: ")))
-    print(out)
 print(out)

@@ -7,7 +7,9 @@ import pygame
 
 #start at simple loop
 clock = pygame.time.Clock()
-queue = [(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,0,0,0)]
+queue = []
+for i in range(int(input("Enter length: "))):
+    queue.append((0,0,0,0,0))
 width = 800
 height = 600
 screen = pygame.display.set_mode((width,height))

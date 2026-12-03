@@ -18,10 +18,20 @@ while running == True:
     
     
     mousepos = pygame.mouse.get_pos()
-    mouseposX = Width // 2 + mousepos[0] - Width/2
-    mouseposY = Height // 2 + mousepos[1] - Height/2
+    mousepos = (mousepos[0]-15,mousepos[1]-15)
+    rect = (30,30)
+    color = (30,30,30)
+    pygame.draw.rect(screen,color,(mousepos,rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]/2),int(mousepos[1]/2)),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]/2),int(mousepos[1]*1.5)),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]*1.5),int(mousepos[1]/2)),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]*1.5),int(mousepos[1]*1.5)),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]),int(mousepos[1]/2)),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]),int(mousepos[1]*1.5)),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]*1.5),int(mousepos[1])),rect))
+    pygame.draw.rect(screen,color,((int(mousepos[0]/2),int(mousepos[1])),rect))
     
-    pygame.draw.rect(screen,(30,30),(mouseposX-mouseposY/ratioY,mouseposY-mouseposX/ratioX,mouseposY/ratioY,mouseposX/ratioX))
+    
 
     pygame.display.flip()
     screen.fill((0,0,0))
